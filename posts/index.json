@@ -1,16 +1,24 @@
 [
   {
-    "file": "what-are-uri-url-and-urn.html",
-    "title": "什么是URI/URL/URN",
-    "date": "2026/5/31",
-    "author": "dylaris",
-    "category": "Concept Explainer"
+    "slug": "explore-stc89c52",
+    "title": "Exploring the STC89C52",
+    "description": "A hands-on note on setting up SDCC on Linux, flashing an STC89C52, and trying out LEDs and push buttons.",
+    "date": "2026-08-31",
+    "updated": "2026-09-01",
+    "category": "Embedded",
+    "tags": ["8051", "C", "Linux"],
+    "readingTime": 6,
+    "draft": false
   },
   {
-    "file": "explore-stc89c52.html",
-    "title": "探索stc89c52",
-    "date": "2026/8/30",
-    "author": "dylaris",
-    "category": "MCU"
+    "slug": "what-are-uri-url-and-urn",
+    "title": "What Are URI, URL, and URN?",
+    "description": "A simple guide to what URI, URL, and URN mean, how they differ, and how they fit together.",
+    "date": "2026-05-31",
+    "updated": "2026-06-01",
+    "category": "Web",
+    "tags": ["URI", "URL", "URN"],
+    "readingTime": 3,
+    "draft": false
   }
 ]

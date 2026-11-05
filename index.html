@@ -1,96 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="assets/css/main.css" />
-    <script defer type="module" src="assets/js/main.js"></script>
-    <title>Dylaris's Blog</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Dylaris writes about systems programming, embedded software, and the tools used to build them."
+    />
+    <title>Dylaris | Systems and software notes</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/css/site.css" />
   </head>
   <body>
-    <div class="container">
-      <header class="container-header">
-        <div class="header-wrapper">
-          <nav>
-            <ul>
-              <li><a href="#" id="nav-home">Home</a></li>
-              <li><a href="#" id="nav-about">About</a></li>
-              <li><a href="#" id="nav-postlist">PostList</a></li>
-              <li><a href="#" id="nav-todolist">TodoList</a></li>
-            </ul>
-          </nav>
-          <!-- Theme toggle button -->
-          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-            <span class="toggle-track">
-              <span class="toggle-thumb"></span>
-            </span>
-          </button>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Dylaris home">
+          <span class="brand-mark">D</span>
+          <span>dylaris</span>
+        </a>
+
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a class="is-active" href="/" aria-current="page">Home</a>
+          <a href="/posts.html">Posts</a>
+          <a href="/about.html">About</a>
+          <a href="/todo.html">Todo</a>
+        </nav>
+
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span aria-hidden="true">◐</span>
+          <span data-theme-label>Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal notebook</p>
+          <h1>Build carefully.<br />Write it down.</h1>
+          <p class="hero-lede">
+            Notes on systems programming, embedded software, and the tools that make
+            complicated things feel a little smaller.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/posts.html">Read the notes</a>
+            <a class="button button-ghost" href="https://github.com/dylaris">GitHub</a>
+          </div>
         </div>
-      </header>
 
-      <main class="container-main">
-        <p>Loading...</p>
-      </main>
+        <aside class="status-card" aria-label="Current focus">
+          <div class="status-card-head">
+            <span class="status-dot"></span>
+            <span>Currently exploring</span>
+          </div>
+          <div class="focus-item">
+            <span class="focus-index">01</span>
+            <div>
+              <strong>Linux internals</strong>
+              <p>Source code, debuggers, and small operating systems.</p>
+            </div>
+          </div>
+          <div class="focus-item">
+            <span class="focus-index">02</span>
+            <div>
+              <strong>Embedded software</strong>
+              <p>8051 development, firmware, and hardware interfaces.</p>
+            </div>
+          </div>
+          <div class="focus-item">
+            <span class="focus-index">03</span>
+            <div>
+              <strong>Developer tools</strong>
+              <p>Editors, command-line workflows, and useful automation.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
 
-      <footer class="container-footer">
-        <p>
-          <a href="https://github.com/dylaris" target="_blank" rel="noopener noreferrer">GitHub</a> |
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Writing</p>
+            <h2>Latest notes</h2>
+          </div>
+          <a class="text-link" href="/posts.html">View all posts</a>
+        </div>
+        <div class="post-grid" data-latest-posts aria-live="polite">
+          <p class="loading-state">Loading posts...</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Workbench</p>
+            <h2>What I spend time on</h2>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-icon">01</span>
+            <h3>Low-level systems</h3>
+            <p>
+              C, Linux, memory management, and following an idea from source code to
+              observable behavior.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">02</span>
+            <h3>Embedded projects</h3>
+            <p>
+              Building small, understandable firmware and documenting the parts that
+              caused trouble.
+            </p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">03</span>
+            <h3>Simple tools</h3>
+            <p>
+              Preferring small, readable tools that solve a real problem without a large
+              dependency tree.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© <span data-current-year></span> Dylaris</p>
+        <div class="footer-links">
+          <a href="https://github.com/dylaris">GitHub</a>
           <a href="mailto:3445818679@qq.com">Email</a>
-        </p>
-      </footer>
-    </div>
+          <a href="/posts/index.json">Post index</a>
+        </div>
+      </div>
+    </footer>
 
-    <script type="module">
-      import { navigateToPage } from './assets/js/core/router.js';
-
-      // ===== Page navigate =====
-      document.getElementById('nav-home').addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateToPage('home');
-      });
-
-      document.getElementById('nav-about').addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateToPage('about');
-      });
-
-      document.getElementById('nav-postlist').addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateToPage('postlist');
-      });
-
-      document.getElementById('nav-todolist').addEventListener('click', (e) => {
-        e.preventDefault();
-        navigateToPage('todolist');
-      });
-
-      // ===== Theme toggle =====
-      const toggleBtn = document.getElementById('themeToggle');
-      const thumb = toggleBtn.querySelector('.toggle-thumb');
-
-      const storedTheme = localStorage.getItem('theme');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const isDark = storedTheme === 'dark' || (!storedTheme && prefersDark);
-
-      if (isDark) {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        thumb.classList.add('dark');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-
-      toggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        if (currentTheme === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          thumb.classList.remove('dark');
-          localStorage.setItem('theme', 'light');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          thumb.classList.add('dark');
-          localStorage.setItem('theme', 'dark');
-        }
-      });
-    </script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/posts.js" defer></script>
   </body>
 </html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A simple guide to what URI, URL, and URN mean, how they differ, and how they fit together."
+    />
+    <title>What Are URI, URL, and URN? | Dylaris</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Dylaris home">
+          <span class="brand-mark">D</span>
+          <span>dylaris</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a class="is-active" href="/posts.html" aria-current="page">Posts</a>
+          <a href="/about.html">About</a>
+          <a href="/todo.html">Todo</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span aria-hidden="true">◐</span>
+          <span data-theme-label>Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="post-layout">
+      <article class="post">
+        <header class="post-header">
+          <a class="back-link" href="/posts.html">All posts</a>
+          <h1 data-post-title>Loading...</h1>
+          <p class="post-description" data-post-description></p>
+          <div class="post-meta" data-post-meta></div>
+        </header>
+
+        <div
+          class="post-content"
+          data-post-content
+          data-post-slug="what-are-uri-url-and-urn"
+          lang="en"
+          aria-busy="true"
+        >
+          <p class="loading-state">Loading article...</p>
+          <noscript>
+            <p>
+              JavaScript is required to render this article.
+              <a href="content.md">Read the Markdown source</a>.
+            </p>
+          </noscript>
+        </div>
+
+        <footer class="post-tags" data-post-tags></footer>
+      </article>
+
+      <aside class="toc" data-toc hidden aria-label="Table of contents">
+        <p class="toc-title">On this page</p>
+        <nav data-toc-links></nav>
+      </aside>
+    </main>
+
+    <script src="/assets/thirdparty/marked.min.js" defer></script>
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/post.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A small personal project list." />
+    <title>Todo | Dylaris</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Dylaris home">
+          <span class="brand-mark">D</span>
+          <span>dylaris</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="/posts.html">Posts</a>
+          <a href="/about.html">About</a>
+          <a class="is-active" href="/todo.html" aria-current="page">Todo</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span aria-hidden="true">◐</span>
+          <span data-theme-label>Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="page-shell narrow-page">
+      <header class="page-header">
+        <p class="eyebrow">Workbench</p>
+        <h1>Project queue</h1>
+        <p class="page-lede">
+          A small list of things worth learning or building. It is stored only in this
+          browser.
+        </p>
+      </header>
+
+      <section class="todo-panel">
+        <form class="todo-form" data-todo-form>
+          <label class="sr-only" for="todo-input">New task</label>
+          <input id="todo-input" type="text" placeholder="Add a project or task..." data-todo-input />
+          <button class="button button-primary" type="submit">Add</button>
+        </form>
+
+        <div class="todo-summary">
+          <span><strong data-todo-remaining>0</strong> remaining</span>
+          <button class="text-button" type="button" data-clear-completed>
+            Clear completed
+          </button>
+        </div>
+
+        <ul class="todo-list" data-todo-list></ul>
+        <p class="empty-state" data-todo-empty hidden>Nothing queued. Add a new task above.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© <span data-current-year></span> Dylaris</p>
+        <div class="footer-links">
+          <a href="https://github.com/dylaris">GitHub</a>
+          <a href="mailto:3445818679@qq.com">Email</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/todo.js" defer></script>
+  </body>
+</html>

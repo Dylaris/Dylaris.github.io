@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Notes about systems programming, embedded software, and developer tools."
+    />
+    <title>Posts | Dylaris</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Dylaris home">
+          <span class="brand-mark">D</span>
+          <span>dylaris</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a class="is-active" href="/posts.html" aria-current="page">Posts</a>
+          <a href="/about.html">About</a>
+          <a href="/todo.html">Todo</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span aria-hidden="true">◐</span>
+          <span data-theme-label>Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="page-shell">
+      <header class="page-header page-header-split">
+        <div>
+          <p class="eyebrow">Archive</p>
+          <h1>All posts</h1>
+          <p class="page-lede">
+            Long-form notes, experiments, and explanations collected while learning.
+          </p>
+        </div>
+        <div class="archive-count">
+          <strong data-post-count>0</strong>
+          <span>notes</span>
+        </div>
+      </header>
+
+      <section class="archive-tools" aria-label="Filter posts">
+        <label class="search-field">
+          <span class="sr-only">Search posts</span>
+          <input
+            type="search"
+            placeholder="Search title, summary, or tag..."
+            data-post-search
+            autocomplete="off"
+          />
+        </label>
+        <label class="select-field">
+          <span class="sr-only">Filter by category</span>
+          <select data-category-filter>
+            <option value="">All categories</option>
+          </select>
+        </label>
+      </section>
+
+      <section aria-live="polite">
+        <div class="post-list" data-post-list>
+          <p class="loading-state">Loading posts...</p>
+        </div>
+        <p class="empty-state" data-empty-state hidden>No posts match your filters.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© <span data-current-year></span> Dylaris</p>
+        <div class="footer-links">
+          <a href="https://github.com/dylaris">GitHub</a>
+          <a href="mailto:3445818679@qq.com">Email</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/posts.js" defer></script>
+  </body>
+</html>
