@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <title>{{NAME}} | Toolbox | Dylaris</title>
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <script src="/assets/js/theme.js"></script>
+    <link rel="stylesheet" href="/assets/css/site.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Dylaris home">
+          <span class="brand-mark">D</span>
+          <span>dylaris</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-controls="site-nav"
+          aria-expanded="false"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+          <a href="/">Home</a>
+          <a href="/posts.html">Posts</a>
+          <a class="is-active" href="/toolbox.html" aria-current="page">Toolbox</a>
+          <a href="/about.html">About</a>
+        </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+          <span aria-hidden="true">◐</span>
+          <span data-theme-label>Theme</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="page-shell narrow-page">
+      <header class="page-header">
+        <a class="back-link" href="/toolbox.html">Back to toolbox</a>
+        <p class="eyebrow">Toolbox</p>
+        <h1 data-tool-name>Loading...</h1>
+        <div class="post-meta" data-tool-meta></div>
+      </header>
+
+      <div class="tool-detail" data-tool-detail data-tool-slug="{{SLUG}}" aria-busy="true">
+        <section class="content-panel tool-overview">
+          <div class="tool-overview-copy">
+            <h2>About &amp; details</h2>
+            <p data-tool-description-copy>Loading tool details...</p>
+            <div class="tag-list" data-tool-tags></div>
+            <a class="button button-ghost tool-website" href="#" data-tool-website>
+              Official website
+            </a>
+          </div>
+
+          <dl class="tool-facts">
+            <div>
+              <dt>License</dt>
+              <dd data-tool-license>Loading...</dd>
+            </div>
+            <div>
+              <dt>Copyright</dt>
+              <dd data-tool-copyright>Loading...</dd>
+            </div>
+            <div>
+              <dt>Category</dt>
+              <dd data-tool-category>Loading...</dd>
+            </div>
+            <div>
+              <dt>Updated</dt>
+              <dd data-tool-updated>Loading...</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="download-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Files</p>
+              <h2>Downloads</h2>
+            </div>
+          </div>
+          <p class="download-intro">
+            Choose the file that matches your operating system and architecture.
+          </p>
+          <div class="download-grid" data-tool-downloads>
+            <p class="loading-state">Loading downloads...</p>
+          </div>
+          <noscript>
+            <p>
+              JavaScript is required to load the download list.
+              <a href="/toolbox/index.json">Open the tool manifest</a>.
+            </p>
+          </noscript>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© <span data-current-year></span> Dylaris</p>
+        <div class="footer-links">
+          <a href="https://github.com/dylaris">GitHub</a>
+          <a href="mailto:3445818679@qq.com">Email</a>
+          <a href="/toolbox.html">Toolbox</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/js/site.js" defer></script>
+    <script src="/assets/js/tool-detail.js" defer></script>
+  </body>
+</html>

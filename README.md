@@ -1,7 +1,8 @@
 # Dylaris Blog
 
-A small multi-page blog built with plain HTML, CSS, and JavaScript. Articles are
+A small multi-page site built with plain HTML, CSS, and JavaScript. Articles are
 written in Markdown and rendered in the browser with a local copy of marked.js.
+The Toolbox page lists downloadable software and scripts.
 
 ## Project layout
 
@@ -9,8 +10,8 @@ written in Markdown and rendered in the browser with a local copy of marked.js.
 .
 ├── index.html                  Home page
 ├── posts.html                  Searchable post archive
+├── toolbox.html                Searchable software and script collection
 ├── about.html                  About page
-├── todo.html                   Browser-local project list
 ├── 404.html                    GitHub Pages 404 page
 ├── assets/
 │   ├── css/site.css            Shared theme and component styles
@@ -18,15 +19,24 @@ written in Markdown and rendered in the browser with a local copy of marked.js.
 │   ├── js/site.js              Navigation and shared page behavior
 │   ├── js/posts.js             Post archive and home-page post cards
 │   ├── js/post.js              Markdown rendering and article behavior
-│   ├── js/todo.js              Todo list behavior
+│   ├── js/toolbox.js           Toolbox archive and filters
+│   ├── js/tool-detail.js       Tool metadata and download rendering
 │   ├── images/                 Shared site images
 │   └── thirdparty/             Vendored third-party libraries
-└── posts/
-    ├── index.json              Post metadata used by every post list
+├── posts/
+│   ├── index.json              Post metadata used by every post list
+│   └── <slug>/
+│       ├── index.html          Article page shell
+│       ├── images/             Images used only by that article
+│       └── content.md          Article body
+├── toolbox/
+    ├── index.json              Software and script metadata
     └── <slug>/
-        ├── index.html          Article page shell
-        ├── images/             Images used only by that article
-        └── content.md          Article body
+        ├── index.html          Tool detail page shell
+        └── files/              Downloadable archives and scripts
+└── tools/
+│   ├── publish.py              Post and Toolbox publishing script
+│   └── templates/              Detail-page templates
 ```
 
 ## Local preview
@@ -40,9 +50,9 @@ python -m http.server 8000
 
 Open `http://localhost:8000/`.
 
-## Adding a post
+## Adding content
 
-The complete workflow and extension recipes are in
+The workflows for posts, downloads, and other extensions are in
 [BLOG_GUIDE.md](BLOG_GUIDE.md).
 
 ## Deployment

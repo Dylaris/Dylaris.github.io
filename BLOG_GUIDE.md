@@ -1,8 +1,120 @@
-# Blog maintenance and extension guide
+# Site maintenance and extension guide
 
-这个博客刻意保持为纯 HTML、CSS 和 JavaScript。文章在浏览器中读取 Markdown，
-再由本地 `assets/thirdparty/marked.min.js` 转换成 HTML。没有构建步骤，也没有
-运行时 CDN 依赖。
+这个站点刻意保持为纯 HTML、CSS 和 JavaScript。文章在浏览器中读取 Markdown，
+再由本地 `assets/thirdparty/marked.min.js` 转换成 HTML。Toolbox 则通过 JSON
+清单管理软件和脚本下载。没有构建步骤，也没有运行时 CDN 依赖。
+
+## 使用 Python 发布脚本
+
+`tools/publish.py` 只需一个 JSON 描述文件，就会自动：
+
+- 创建文章或 Toolbox 的详情目录。
+- 复制 Markdown 文件或下载文件。
+- 计算下载文件大小和 SHA-256。
+- 生成详情页 HTML。
+- 更新 `posts/index.json` 或 `toolbox/index.json`。
+- 使用 `--deploy` 时提交生成的文件并推送到当前 Git remote。
+
+脚本只使用 Python 标准库。
+
+### 发布文章
+
+新建一个 JSON 文件，例如 `new-post.json`：
+
+```json
+{
+  "type": "post",
+  "slug": "my-new-post",
+  "title": "My New Post",
+  "description": "A short description of the post.",
+  "content_file": "./article.md",
+  "date": "2026-11-06",
+  "updated": "2026-11-06",
+  "category": "Systems",
+  "tags": ["Linux", "C"],
+  "readingTime": 6,
+  "draft": false
+}
+```
+
+`content_file` 可以使用相对 JSON 文件的路径。Markdown 正文会复制为
+`posts/my-new-post/content.md`，页面会生成到
+`posts/my-new-post/index.html`。
+
+```bash
+python tools/publish.py new-post.json
+```
+
+### 发布 Toolbox 软件或脚本
+
+```json
+{
+  "type": "tool",
+  "slug": "my-tool",
+  "name": "My Tool",
+  "description": "One short sentence explaining what this tool does.",
+  "license": "MIT",
+  "copyright": "Copyright (c) The author",
+  "website": "https://example.com/my-tool",
+  "category": "Software",
+  "tags": ["CLI", "Python"],
+  "added": "2026-11-06",
+  "updated": "2026-11-06",
+  "downloads": [
+    {
+      "version": "1.0.0",
+      "label": "Windows x86_64",
+      "source": "./my-tool-windows-x86_64.zip",
+      "format": "ZIP",
+      "platform": "Windows",
+      "architecture": "x86_64",
+      "notes": "Extract and run my-tool.exe."
+    },
+    {
+      "version": "1.0.0",
+      "label": "Linux ARM64",
+      "source": "./my-tool-linux-arm64.tar.gz",
+      "format": "TAR.GZ",
+      "platform": "Linux",
+      "architecture": "ARM64",
+      "notes": "Extract and run my-tool."
+    }
+  ]
+}
+```
+
+同一个软件只保留一个 slug。不同平台、架构或文件格式放在同一个 `downloads`
+数组中，列表页仍然只会生成一张卡片。`source` 是本地文件路径，脚本会自动
+复制到 `toolbox/<slug>/files/`，同时生成大小和 SHA-256。
+
+`format` 可以省略，脚本会根据 `.zip`、`.py`、`.sh`、`.tar.gz` 等扩展名推断。
+
+```bash
+python tools/publish.py my-tool.json
+```
+
+### 预览、覆盖和部署
+
+只检查 JSON 和文件是否存在，不写入任何内容：
+
+```bash
+python tools/publish.py my-tool.json --dry-run
+```
+
+更新已有 slug：
+
+```bash
+python tools/publish.py my-tool.json --overwrite
+```
+
+生成后只提交本次新增的详情目录和清单，然后执行 `git push`：
+
+```bash
+python tools/publish.py my-tool.json --deploy
+```
+
+详情页模板位于 `tools/templates/post.html` 和 `tools/templates/tool.html`。
+以后修改详情页公共布局时，可以直接修改对应模板。
 
 ## 1. 发布一篇新文章
 
@@ -77,26 +189,26 @@ Markdown 默认允许内联 HTML。这个博客只应发布自己编写并信任
 
 ```css
 :root[data-theme="night"] {
-  --page-bg: #1a1b26;
-  --text: #c0caf5;
-  --blue: #7aa2f7;
+  --page-bg: #282c34;
+  --text: #abb2bf;
+  --blue: #56b6c2;
 }
 
 :root[data-theme="light"] {
-  --page-bg: #e1e2e7;
-  --text: #3760bf;
-  --blue: #2e7de9;
+  --page-bg: #faf8f5;
+  --text: #896724;
+  --blue: #447ebb;
 }
 ```
 
 优先只改变量，不要直接改组件里的颜色。这样 night 和 light 两套主题会同时
-保持完整。
+保持完整。默认使用 light 主题。
 
-主题按钮会读取 `localStorage.theme`。如果调试时想恢复跟随系统设置，在浏览器
-控制台运行：
+主题按钮会读取 `localStorage.firewatch-theme`。如果调试时想恢复默认的
+light 主题，在浏览器控制台运行：
 
 ```js
-localStorage.removeItem('theme');
+localStorage.removeItem('firewatch-theme');
 ```
 
 ## 4. 添加一个普通页面
@@ -248,7 +360,96 @@ const progress = window.scrollY / documentHeight;
 6. 强制刷新浏览器，排除旧 CSS 或 JS 缓存。
 7. 一次只加一个功能，确认可用后再加下一个。
 
-## 15. 保持项目简单的规则
+## 15. 添加 Toolbox 软件或脚本
+
+Toolbox 和文章一样采用“列表页 + 独立详情页”的 MPA 结构：
+
+```text
+/toolbox.html
+/toolbox/ripgrep/
+```
+
+### 新增一个软件或脚本
+
+假设 slug 是 `my-tool`：
+
+1. 新建 `toolbox/my-tool/`。
+2. 复制 `toolbox/ripgrep/index.html` 到新目录。
+3. 把 `data-tool-slug` 改成 `my-tool`。
+4. 修改详情页静态 `<title>` 和 description。
+5. 新建 `toolbox/my-tool/files/`，把 ZIP、`.py`、`.sh` 等文件放进去。
+6. 在 `toolbox/index.json` 中添加一条记录。
+
+清单示例：
+
+```json
+{
+  "slug": "my-tool",
+  "name": "My Tool",
+  "description": "One short sentence explaining what this tool does.",
+  "license": "MIT",
+  "copyright": "Copyright (c) The author",
+  "website": "https://example.com/my-tool",
+  "category": "Software",
+  "tags": ["CLI", "Python"],
+  "added": "2026-11-06",
+  "updated": "2026-11-06",
+  "downloads": [
+    {
+      "version": "1.0.0",
+      "label": "Linux x86_64",
+      "file": "files/my-tool-linux-x86_64.tar.gz",
+      "format": "TAR.GZ",
+      "platform": "Linux",
+      "architecture": "x86_64",
+      "size": "2.4 MB",
+      "sha256": "CHECKSUM",
+      "notes": "Extract the archive and run my-tool."
+    }
+  ]
+}
+```
+
+### 同一个软件有多个平台或架构
+
+不要在清单里创建多张同名卡片。继续使用同一个 slug，在 `downloads` 数组中
+添加多个对象即可：
+
+```json
+"downloads": [
+  {
+    "version": "1.0.0",
+    "label": "Windows x86_64",
+    "file": "files/my-tool-windows-x86_64.zip",
+    "format": "ZIP",
+    "platform": "Windows",
+    "architecture": "x86_64",
+    "size": "2.1 MB",
+    "sha256": "CHECKSUM",
+    "notes": "Extract and run my-tool.exe."
+  },
+  {
+    "version": "1.0.0",
+    "label": "Linux ARM64",
+    "file": "files/my-tool-linux-arm64.tar.gz",
+    "format": "TAR.GZ",
+    "platform": "Linux",
+    "architecture": "ARM64",
+    "size": "2.0 MB",
+    "sha256": "CHECKSUM",
+    "notes": "Extract and run my-tool."
+  }
+]
+```
+
+列表页仍然只显示一张 `My Tool` 卡片，详情页会显示两个下载项。ZIP、Python
+脚本和 Shell 脚本都使用相同的 `file` 字段，只是 `format` 不同。版本号写在
+每个下载项中，因此同一软件的不同构建甚至可以使用不同版本。
+
+版权、许可证、版本和官网只在 `toolbox/index.json` 中维护。详情页的静态
+title 与 description 仍然需要手动同步，方便搜索引擎和分享卡片读取。
+
+## 16. 保持项目简单的规则
 
 - 能用 HTML 完成的，不写 JavaScript。
 - 只在一个页面使用的脚本，不要放进共享脚本。

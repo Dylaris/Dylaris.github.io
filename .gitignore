@@ -2,3 +2,5 @@
 Thumbs.db
 .vscode/
 .tmp-*
+__pycache__/
+*.pyc

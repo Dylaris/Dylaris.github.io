@@ -3,8 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="A small personal project list." />
-    <title>Todo | Dylaris</title>
+    <meta
+      name="description"
+      content="Small software, scripts, and utilities collected by Dylaris."
+    />
+    <title>Toolbox | Dylaris</title>
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
     <script src="/assets/js/theme.js"></script>
     <link rel="stylesheet" href="/assets/css/site.css" />
@@ -30,8 +33,8 @@
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
           <a href="/">Home</a>
           <a href="/posts.html">Posts</a>
+          <a class="is-active" href="/toolbox.html" aria-current="page">Toolbox</a>
           <a href="/about.html">About</a>
-          <a class="is-active" href="/todo.html" aria-current="page">Todo</a>
         </nav>
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
           <span aria-hidden="true">◐</span>
@@ -40,32 +43,44 @@
       </div>
     </header>
 
-    <main id="main" class="page-shell narrow-page">
-      <header class="page-header">
-        <p class="eyebrow">Workbench</p>
-        <h1>Project queue</h1>
-        <p class="page-lede">
-          A small list of things worth learning or building. It is stored only in this
-          browser.
-        </p>
+    <main id="main" class="page-shell">
+      <header class="page-header page-header-split">
+        <div>
+          <p class="eyebrow">Collection</p>
+          <h1>Toolbox</h1>
+          <p class="page-lede">
+            Small programs, scripts, and utilities I keep around for everyday work.
+          </p>
+        </div>
+        <div class="archive-count">
+          <strong data-tool-count>0</strong>
+          <span>tools</span>
+        </div>
       </header>
 
-      <section class="todo-panel">
-        <form class="todo-form" data-todo-form>
-          <label class="sr-only" for="todo-input">New task</label>
-          <input id="todo-input" type="text" placeholder="Add a project or task..." data-todo-input />
-          <button class="button button-primary" type="submit">Add</button>
-        </form>
+      <section class="archive-tools" aria-label="Filter tools">
+        <label class="search-field">
+          <span class="sr-only">Search tools</span>
+          <input
+            type="search"
+            placeholder="Search name, platform, tag, or format..."
+            data-tool-search
+            autocomplete="off"
+          />
+        </label>
+        <label class="select-field">
+          <span class="sr-only">Filter by category</span>
+          <select data-tool-category-filter>
+            <option value="">All categories</option>
+          </select>
+        </label>
+      </section>
 
-        <div class="todo-summary">
-          <span><strong data-todo-remaining>0</strong> remaining</span>
-          <button class="text-button" type="button" data-clear-completed>
-            Clear completed
-          </button>
+      <section aria-live="polite">
+        <div class="post-list" data-tool-list>
+          <p class="loading-state">Loading tools...</p>
         </div>
-
-        <ul class="todo-list" data-todo-list></ul>
-        <p class="empty-state" data-todo-empty hidden>Nothing queued. Add a new task above.</p>
+        <p class="empty-state" data-tool-empty hidden>No tools match your filters.</p>
       </section>
     </main>
 
@@ -75,11 +90,12 @@
         <div class="footer-links">
           <a href="https://github.com/dylaris">GitHub</a>
           <a href="mailto:3445818679@qq.com">Email</a>
+          <a href="/toolbox/index.json">Tool index</a>
         </div>
       </div>
     </footer>
 
     <script src="/assets/js/site.js" defer></script>
-    <script src="/assets/js/todo.js" defer></script>
+    <script src="/assets/js/toolbox.js" defer></script>
   </body>
 </html>

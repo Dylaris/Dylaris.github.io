@@ -1,0 +1,27 @@
+[
+  {
+    "slug": "ripgrep",
+    "name": "ripgrep",
+    "description": "A fast command-line search tool for finding text across files and directories.",
+    "license": "MIT OR Unlicense",
+    "copyright": "Copyright (c) Andrew Gallant and contributors",
+    "website": "https://github.com/BurntSushi/ripgrep",
+    "category": "Software",
+    "tags": ["CLI", "Search", "Rust"],
+    "added": "2026-11-06",
+    "updated": "2026-11-06",
+    "downloads": [
+      {
+        "version": "15.2.0",
+        "label": "Windows x86_64",
+        "file": "files/ripgrep-15.2.0-x86_64-pc-windows-msvc.zip",
+        "format": "ZIP",
+        "platform": "Windows 10+",
+        "architecture": "x86_64 MSVC",
+        "size": "1.71 MB",
+        "sha256": "71B2FEF860ABE467217A538FF31DE02F5258807C0129F771846F87BD029AAFC5",
+        "notes": "Extract the archive, then run rg.exe from the extracted folder."
+      }
+    ]
+  }
+]
