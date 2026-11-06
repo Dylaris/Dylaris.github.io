@@ -10,6 +10,10 @@
   const toc = document.querySelector('[data-toc]');
   const tocLinks = document.querySelector('[data-toc-links]');
 
+  function hasValue(value) {
+    return value !== undefined && value !== null && String(value).trim() !== '';
+  }
+
   function formatDate(value) {
     return new Intl.DateTimeFormat('en', {
       year: 'numeric',
@@ -20,27 +24,31 @@
   }
 
   function renderPostHeader(post) {
-    const updated =
-      post.updated && post.updated !== post.date
+    const pageTitle = hasValue(post.title) ? post.title : slug;
+    const pageDescription = hasValue(post.description) ? post.description : pageTitle;
+    const metaItems = [
+      hasValue(post.date) ? `<span>${formatDate(post.date)}</span>` : '',
+      hasValue(post.category) ? `<span>${post.category}</span>` : '',
+      hasValue(post.readingTime) ? `<span>${post.readingTime} min read</span>` : '',
+      hasValue(post.updated) && post.updated !== post.date
         ? `<span>Updated ${formatDate(post.updated)}</span>`
-        : '';
+        : '',
+    ].filter(Boolean);
+    const postTags = (post.tags || []).filter(hasValue);
 
-    document.title = `${post.title} | Dylaris`;
-    document.querySelector('meta[name="description"]').content = post.description;
-    title.textContent = post.title;
-    description.textContent = post.description;
-    meta.innerHTML = `
-      <span>${formatDate(post.date)}</span>
-      <span>${post.category}</span>
-      <span>${post.readingTime} min read</span>
-      ${updated}
-    `;
-
-    tags.innerHTML = post.tags
+    document.title = `${pageTitle} | Dylaris`;
+    document.querySelector('meta[name="description"]').content = pageDescription;
+    title.textContent = pageTitle;
+    description.textContent = post.description || '';
+    description.hidden = !hasValue(post.description);
+    meta.innerHTML = metaItems.join('');
+    meta.hidden = metaItems.length === 0;
+    tags.innerHTML = postTags
       .map(
         (tag) => `<a href="/posts.html?search=${encodeURIComponent(tag)}">#${tag}</a>`,
       )
       .join('');
+    tags.hidden = postTags.length === 0;
   }
 
   function buildToc(article) {

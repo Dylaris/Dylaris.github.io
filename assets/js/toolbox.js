@@ -5,6 +5,10 @@
 
   let tools = [];
 
+  function hasValue(value) {
+    return value !== undefined && value !== null && String(value).trim() !== '';
+  }
+
   function escapeHtml(value) {
     const element = document.createElement('span');
     element.textContent = value;
@@ -16,21 +20,32 @@
   }
 
   function renderCard(tool) {
-    const tags = tool.tags.map((tag) => `<span>#${escapeHtml(tag)}</span>`).join('');
-    const formats = [...new Set(tool.downloads.map((download) => download.format))].join(' / ');
-    const fileLabel = tool.downloads.length === 1 ? '1 file' : `${tool.downloads.length} files`;
+    const tags = (tool.tags || [])
+      .filter(hasValue)
+      .map((tag) => `<span>#${escapeHtml(tag)}</span>`)
+      .join('');
+    const formats = [...new Set((tool.downloads || []).map((item) => item.format).filter(hasValue))]
+      .join(' / ');
+    const fileCount = (tool.downloads || []).length;
+    const fileLabel = fileCount > 0
+      ? `${fileCount} ${fileCount === 1 ? 'file' : 'files'}`
+      : '';
+    const summary = [formats, fileLabel].filter(Boolean).join(' · ');
+    const foot = [
+      tags ? `<div class="tag-list tag-list-small">${tags}</div>` : '',
+      summary ? `<span>${escapeHtml(summary)}</span>` : '',
+    ]
+      .filter(Boolean)
+      .join('');
 
     return `
       <a class="post-card tool-card" href="${toolUrl(tool)}">
-        <div class="post-card-meta">
-          <span>${escapeHtml(tool.category)}</span>
-        </div>
-        <h3>${escapeHtml(tool.name)}</h3>
-        <p>${escapeHtml(tool.description)}</p>
-        <div class="post-card-foot">
-          <div class="tag-list tag-list-small">${tags}</div>
-          <span>${escapeHtml(formats)} · ${fileLabel}</span>
-        </div>
+        ${hasValue(tool.category)
+          ? `<div class="post-card-meta"><span>${escapeHtml(tool.category)}</span></div>`
+          : ''}
+        ${hasValue(tool.name) ? `<h3>${escapeHtml(tool.name)}</h3>` : ''}
+        ${hasValue(tool.description) ? `<p>${escapeHtml(tool.description)}</p>` : ''}
+        ${foot ? `<div class="post-card-foot">${foot}</div>` : ''}
       </a>
     `;
   }
@@ -45,7 +60,7 @@
     const search = document.querySelector('[data-tool-search]');
     const category = document.querySelector('[data-tool-category-filter]');
     const count = document.querySelector('[data-tool-count]');
-    const categories = [...new Set(tools.map((tool) => tool.category))].sort();
+    const categories = [...new Set(tools.map((tool) => tool.category).filter(hasValue))].sort();
 
     categories.forEach((value) => {
       const option = document.createElement('option');
@@ -66,7 +81,7 @@
       const query = search.value.trim().toLowerCase();
       const selected = category.value;
       const items = tools.filter((tool) => {
-        const downloads = tool.downloads.flatMap((download) => [
+        const downloads = (tool.downloads || []).flatMap((download) => [
           download.version,
           download.platform,
           download.architecture,
@@ -76,9 +91,10 @@
           tool.name,
           tool.description,
           tool.category,
-          ...tool.tags,
+          ...(tool.tags || []),
           ...downloads,
         ]
+          .filter(hasValue)
           .join(' ')
           .toLowerCase();
 
@@ -100,7 +116,7 @@
       if (!response.ok) throw new Error(`Tool manifest returned ${response.status}`);
 
       tools = (await response.json()).sort((first, second) =>
-        second.updated.localeCompare(first.updated),
+        String(second.updated || '').localeCompare(String(first.updated || '')),
       );
       setupFilters();
     } catch (error) {

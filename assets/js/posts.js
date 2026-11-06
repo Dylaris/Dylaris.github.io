@@ -7,6 +7,10 @@
 
   let posts = [];
 
+  function hasValue(value) {
+    return value !== undefined && value !== null && String(value).trim() !== '';
+  }
+
   function escapeHtml(value) {
     const element = document.createElement('span');
     element.textContent = value;
@@ -27,20 +31,31 @@
   }
 
   function renderCard(post) {
-    const tags = post.tags.map((tag) => `<span>#${escapeHtml(tag)}</span>`).join('');
+    const tags = (post.tags || [])
+      .filter(hasValue)
+      .map((tag) => `<span>#${escapeHtml(tag)}</span>`)
+      .join('');
+    const meta = [
+      hasValue(post.date)
+        ? `<time datetime="${post.date}">${formatDate(post.date)}</time>`
+        : '',
+      hasValue(post.category) ? `<span>${escapeHtml(post.category)}</span>` : '',
+    ]
+      .filter(Boolean)
+      .join('');
+    const foot = [
+      tags ? `<div class="tag-list tag-list-small">${tags}</div>` : '',
+      hasValue(post.readingTime) ? `<span>${post.readingTime} min read</span>` : '',
+    ]
+      .filter(Boolean)
+      .join('');
 
     return `
       <a class="post-card" href="${postUrl(post)}">
-        <div class="post-card-meta">
-          <time datetime="${post.date}">${formatDate(post.date)}</time>
-          <span>${escapeHtml(post.category)}</span>
-        </div>
-        <h3>${escapeHtml(post.title)}</h3>
-        <p>${escapeHtml(post.description)}</p>
-        <div class="post-card-foot">
-          <div class="tag-list tag-list-small">${tags}</div>
-          <span>${post.readingTime} min read</span>
-        </div>
+        ${meta ? `<div class="post-card-meta">${meta}</div>` : ''}
+        ${hasValue(post.title) ? `<h3>${escapeHtml(post.title)}</h3>` : ''}
+        ${hasValue(post.description) ? `<p>${escapeHtml(post.description)}</p>` : ''}
+        ${foot ? `<div class="post-card-foot">${foot}</div>` : ''}
       </a>
     `;
   }
@@ -55,7 +70,7 @@
     const search = document.querySelector('[data-post-search]');
     const category = document.querySelector('[data-category-filter]');
     const count = document.querySelector('[data-post-count]');
-    const categories = [...new Set(posts.map((post) => post.category))].sort();
+    const categories = [...new Set(posts.map((post) => post.category).filter(hasValue))].sort();
 
     categories.forEach((value) => {
       const option = document.createElement('option');
@@ -76,7 +91,8 @@
       const query = search.value.trim().toLowerCase();
       const selected = category.value;
       const items = posts.filter((post) => {
-        const haystack = [post.title, post.description, post.category, ...post.tags]
+        const haystack = [post.title, post.description, post.category, ...(post.tags || [])]
+          .filter(hasValue)
           .join(' ')
           .toLowerCase();
         return haystack.includes(query) && (!selected || post.category === selected);
@@ -98,7 +114,9 @@
 
       posts = (await response.json())
         .filter((post) => !post.draft)
-        .sort((first, second) => second.date.localeCompare(first.date));
+        .sort((first, second) =>
+          String(second.date || '').localeCompare(String(first.date || '')),
+        );
 
       if (latestRoot) {
         latestRoot.innerHTML = posts.slice(0, 3).map(renderCard).join('');

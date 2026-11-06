@@ -6,8 +6,12 @@
     "license": "MIT OR Unlicense",
     "copyright": "Copyright (c) Andrew Gallant and contributors",
     "website": "https://github.com/BurntSushi/ripgrep",
-    "category": "Software",
-    "tags": ["CLI", "Search", "Rust"],
+    "category": "software",
+    "tags": [
+      "CLI",
+      "Search",
+      "Rust"
+    ],
     "added": "2026-11-06",
     "updated": "2026-11-06",
     "downloads": [
@@ -23,5 +27,30 @@
         "notes": "Extract the archive, then run rg.exe from the extracted folder."
       }
     ]
+  },
+  {
+    "slug": "myvimrc",
+    "name": "myvimrc",
+    "downloads": [
+      {
+        "label": "vim",
+        "file": "files/vim-config",
+        "format": "TXT",
+        "size": "5.2 KB",
+        "sha256": "608DC9ABEC82BA038E5B500ABDD9152433765F139879FC6757343553D7B77EA6",
+        "notes": "Download and save it as ~/.vimrc in your home directory.",
+        "filename": "myvimrc"
+      }
+    ],
+    "description": "My vim config file (without plugin)",
+    "tags": [
+      "vim",
+      "editor"
+    ],
+    "category": "dotfile",
+    "license": "MIT",
+    "copyright": "Copyright (c) dylaris",
+    "added": "2026-11-06",
+    "updated": "2026-11-06"
   }
 ]

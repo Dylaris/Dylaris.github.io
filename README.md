@@ -11,6 +11,7 @@ The Toolbox page lists downloadable software and scripts.
 ├── index.html                  Home page
 ├── posts.html                  Searchable post archive
 ├── toolbox.html                Searchable software and script collection
+├── manual.html                 Rendered site manual
 ├── about.html                  About page
 ├── 404.html                    GitHub Pages 404 page
 ├── assets/
@@ -21,6 +22,7 @@ The Toolbox page lists downloadable software and scripts.
 │   ├── js/post.js              Markdown rendering and article behavior
 │   ├── js/toolbox.js           Toolbox archive and filters
 │   ├── js/tool-detail.js       Tool metadata and download rendering
+│   ├── js/manual.js            Manual rendering and navigation
 │   ├── images/                 Shared site images
 │   └── thirdparty/             Vendored third-party libraries
 ├── posts/

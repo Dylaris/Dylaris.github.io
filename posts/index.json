@@ -5,7 +5,7 @@
     "description": "A hands-on note on setting up SDCC on Linux, flashing an STC89C52, and trying out LEDs and push buttons.",
     "date": "2026-08-31",
     "updated": "2026-09-01",
-    "category": "Embedded",
+    "category": "embedded",
     "tags": ["8051", "C", "Linux"],
     "readingTime": 6,
     "draft": false
@@ -16,7 +16,7 @@
     "description": "A simple guide to what URI, URL, and URN mean, how they differ, and how they fit together.",
     "date": "2026-05-31",
     "updated": "2026-06-01",
-    "category": "Web",
+    "category": "web",
     "tags": ["URI", "URL", "URN"],
     "readingTime": 3,
     "draft": false

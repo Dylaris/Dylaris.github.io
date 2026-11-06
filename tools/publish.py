@@ -30,9 +30,16 @@ def required(data, key):
 
 def string_list(data, key):
     value = data.get(key, [])
+    if value is None:
+        return []
     if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
         raise PublishError(f"{key} must be a list of strings")
-    return value
+    return [item.strip() for item in value if item.strip()]
+
+
+def optional_text(data, key):
+    value = data.get(key)
+    return "" if value is None else str(value).strip()
 
 
 def source_path(config_dir, value, field):
@@ -45,8 +52,11 @@ def source_path(config_dir, value, field):
     return path
 
 
-def publish_date(data, key, fallback=None):
-    value = str(data.get(key, fallback or date.today().isoformat()))
+def optional_date(data, key):
+    value = data.get(key)
+    if value is None or str(value).strip() == "":
+        return None
+    value = str(value)
     try:
         date.fromisoformat(value)
     except ValueError as error:
@@ -138,13 +148,13 @@ def infer_format(path):
 def publish_post(data, config_dir, root, overwrite):
     slug = validate_slug(data)
     title = required(data, "title")
-    description = required(data, "description")
+    description = optional_text(data, "description")
     content_file = source_path(config_dir, required(data, "content_file"), "content_file")
-    category = required(data, "category")
+    category = optional_text(data, "category").lower()
     tags = string_list(data, "tags")
-    post_date = publish_date(data, "date")
-    updated = publish_date(data, "updated", post_date)
-    reading_time = int(data.get("readingTime", 5))
+    post_date = optional_date(data, "date")
+    updated = optional_date(data, "updated")
+    reading_time = data.get("readingTime")
     draft = bool(data.get("draft", False))
 
     target = root / "posts" / slug
@@ -162,19 +172,25 @@ def publish_post(data, config_dir, root, overwrite):
     entry = {
         "slug": slug,
         "title": title,
-        "description": description,
-        "date": post_date,
-        "updated": updated,
-        "category": category,
-        "tags": tags,
-        "readingTime": reading_time,
         "draft": draft,
     }
+    if description:
+        entry["description"] = description
+    if tags:
+        entry["tags"] = tags
+    if category:
+        entry["category"] = category
+    if post_date:
+        entry["date"] = post_date
+    if updated:
+        entry["updated"] = updated
+    if reading_time not in (None, ""):
+        entry["readingTime"] = int(reading_time)
 
     manifest = root / "posts" / "index.json"
     records = read_manifest(manifest)
     upsert(records, entry, overwrite)
-    records.sort(key=lambda item: item["date"], reverse=True)
+    records.sort(key=lambda item: str(item.get("date", "")), reverse=True)
 
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(content_file, target / "content.md")
@@ -187,14 +203,11 @@ def publish_post(data, config_dir, root, overwrite):
 def publish_tool(data, config_dir, root, overwrite):
     slug = validate_slug(data)
     name = required(data, "name")
-    description = required(data, "description")
-    license_name = required(data, "license")
-    copyright_text = required(data, "copyright")
-    website = required(data, "website")
-    category = required(data, "category")
+    description = optional_text(data, "description")
+    category = optional_text(data, "category").lower()
     tags = string_list(data, "tags")
-    added = publish_date(data, "added")
-    updated = publish_date(data, "updated", added)
+    added = optional_date(data, "added")
+    updated = optional_date(data, "updated")
     raw_downloads = data.get("downloads")
     if not isinstance(raw_downloads, list) or not raw_downloads:
         raise PublishError("downloads must contain at least one file")
@@ -208,21 +221,41 @@ def publish_tool(data, config_dir, root, overwrite):
     downloads = []
     for download in raw_downloads:
         source = source_path(config_dir, required(download, "source"), "downloads.source")
-        destination_name = Path(download.get("file", source.name)).name
+        requested_name = Path(
+            optional_text(download, "file") or source.name
+        ).name
+        destination_name = requested_name.lstrip(".")
+        if not destination_name:
+            raise PublishError(f"Invalid download filename: {requested_name}")
         prepared_files.append((source, files_dir / destination_name))
-        downloads.append(
-            {
-                "version": str(required(download, "version")),
-                "label": download.get("label", source.name),
-                "file": f"files/{destination_name}",
-                "format": download.get("format", infer_format(source)),
-                "platform": download.get("platform", "Any"),
-                "architecture": download.get("architecture", "Any"),
-                "size": human_size(source.stat().st_size),
-                "sha256": file_hash(source),
-                "notes": download.get("notes", "Download and use this file."),
-            }
-        )
+        download_entry = {
+            "file": f"files/{destination_name}",
+            "size": human_size(source.stat().st_size),
+            "sha256": file_hash(source),
+        }
+        if "label" in download:
+            label = optional_text(download, "label")
+            if label:
+                download_entry["label"] = label
+        else:
+            download_entry["label"] = source.name
+        if "format" in download:
+            format_name = optional_text(download, "format")
+            if format_name:
+                download_entry["format"] = format_name.upper()
+        else:
+            download_entry["format"] = infer_format(source)
+        optional_download_fields = ("version", "platform", "architecture", "notes")
+        for key in optional_download_fields:
+            value = optional_text(download, key)
+            if value:
+                download_entry[key] = value
+        filename = optional_text(download, "filename")
+        if filename:
+            download_entry["filename"] = filename
+        elif source.name.startswith("."):
+            download_entry["filename"] = source.name
+        downloads.append(download_entry)
 
     html = render_template(
         "tool.html",
@@ -235,21 +268,30 @@ def publish_tool(data, config_dir, root, overwrite):
     entry = {
         "slug": slug,
         "name": name,
-        "description": description,
-        "license": license_name,
-        "copyright": copyright_text,
-        "website": website,
-        "category": category,
-        "tags": tags,
-        "added": added,
-        "updated": updated,
         "downloads": downloads,
     }
+    if description:
+        entry["description"] = description
+    if tags:
+        entry["tags"] = tags
+    if category:
+        entry["category"] = category
+    for key in ("license", "copyright", "website"):
+        value = optional_text(data, key)
+        if value:
+            entry[key] = value
+    if added:
+        entry["added"] = added
+    if updated:
+        entry["updated"] = updated
 
     manifest = root / "toolbox" / "index.json"
     records = read_manifest(manifest)
     upsert(records, entry, overwrite)
-    records.sort(key=lambda item: item["updated"], reverse=True)
+    records.sort(
+        key=lambda item: str(item.get("updated") or item.get("added") or ""),
+        reverse=True,
+    )
 
     files_dir.mkdir(parents=True, exist_ok=True)
     for source, destination in prepared_files:
